@@ -38,9 +38,9 @@ vi.mock('./fix-tab-size-component.ts', async () => {
   };
 });
 
-// eslint-disable-next-line import-x/first, import-x/imports-first -- vi.mock must precede these imports.
+// eslint-disable-next-line import-x/first -- vi.mock must precede these imports.
 import { FixTabSizeComponent } from './fix-tab-size-component.ts';
-// eslint-disable-next-line import-x/first, import-x/imports-first -- vi.mock must precede these imports.
+// eslint-disable-next-line import-x/first -- vi.mock must precede these imports.
 import { Plugin } from './plugin.ts';
 
 describe('Plugin', () => {
