@@ -22,7 +22,11 @@
     "unvalidated",
     "wdio",
     "wikilink",
-    "wikilinks"
+    "wikilinks",
+    "dprint",
+    "edgedriver",
+    "esbuild",
+    "geckodriver"
   ],
   "ignoreWords": [],
   "import": [],
