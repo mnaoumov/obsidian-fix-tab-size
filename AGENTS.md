@@ -42,6 +42,10 @@ Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing 
   - `patches/markdown-edit-view-get-dynamic-extensions-patch-component.ts` — `MarkdownEditViewGetDynamicExtensionsPatchComponent` extends `MonkeyAroundComponent`; monkey-patches `getDynamicExtensions` on the markdown edit view prototype to replace the hardcoded 4-space tab extension with the vault's configured `tabSize` (when `useTab` is off).
 - **`main` field** points to `src/main.ts` (Obsidian plugin source entry; built artifact is `dist/build/main.js`, not published to `npm`).
 
+## The documentation site is the demo vault
+
+`https://mnaoumov.dev/obsidian-fix-tab-size/` is built from `demo-vault/` by `npm run docs:build` (`buildPluginDocsSite` from `@mnaoumov/obsidian-dev-toolkit/docs-site/plugin-docs-site`, configured in `scripts/docs-site-config.ts`), and deployed by `.github/workflows/build-pages.yml` on each release or a dispatch on `main`. A numbered vault-root note becomes `guides/<slug>/` with its number dropped (`01 Fix tab size.md` is `guides/fix-tab-size/`), `00 Start.md` is the home page, and other notes are pages under `vault/`. Renaming a numbered note therefore moves its URL, which the README links to. The generated pages under `docs/src/content/docs/` are gitignored. The site does not publish anything under `_assets/`, so a note's images live in `demo-vault/attachments/`.
+
 ## Screenshots
 
 `npm run capture:screenshots` writes the store listing's frames to `images/screenshots/`. The desktop suite sets the dark theme through `obsidian-integration-testing`'s `applyObsidianTheme` (>= 17.3.0), never a bare `app.changeTheme`. That one only schedules the config save, and a config reload landing first drops the theme, so every frame can come out light and overwrite the committed ones. `applyObsidianTheme` saves at once, and `captureObsidianScreenshot` then refuses a frame that has left the theme. The Android suite does not need it: no host watcher feeds config events on a device.

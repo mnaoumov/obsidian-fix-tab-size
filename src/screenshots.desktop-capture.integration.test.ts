@@ -86,7 +86,7 @@ beforeAll(async () => {
   await applyObsidianTheme({ theme: 'dark', vaultPath: vaultPath() });
 
   await evalInObsidian({
-    async callback({ app, lib: { waitUntil }, subjectNotePath }) {
+    async callback({ app, lib: { useVaultConfig, waitUntil }, subjectNotePath }) {
       /*
        * Under the transport's ~30s per-closure cap, not at it. At 30_000 this ceiling was unreachable: the
        * whole eval is killed at the cap first, and reported as a bare transport timeout naming the harness
@@ -111,10 +111,11 @@ beforeAll(async () => {
       // `Tab` has to insert SPACES for any of this to be visible — with
       // `Indent using tabs` on it inserts one tab character and the question
       // never arises.
-      app.vault.setConfig('useTab', false);
-
+      //
       // The note opens with its own `# H1`, so the inline title doubles it.
-      app.vault.setConfig('showInlineTitle', false);
+      //
+      // The capture vault is thrown away after the run, so the override is never restored.
+      await useVaultConfig({ values: { showInlineTitle: false, useTab: false } });
       app.updateInlineTitleDisplay();
 
       await sleep(SETTLE_DELAY_IN_MILLISECONDS);
@@ -225,7 +226,7 @@ async function shoot(index: number, caption: string): Promise<void> {
  */
 async function typeIndentedLines(tabSize: number): Promise<number[]> {
   return await evalInObsidian({
-    async callback({ app, lib: { pressKey, typeIntoEditor, waitUntil }, obsidianModule, subjectNotePath, tabSize: size }) {
+    async callback({ app, lib: { getVaultConfigOverride, pressKey, typeIntoEditor, useVaultConfig, waitUntil }, obsidianModule, subjectNotePath, tabSize: size }) {
       const RENDER_TIMEOUT_IN_MILLISECONDS = 20_000;
       const KEY_SETTLE_DELAY_IN_MILLISECONDS = 250;
       const SETTLE_DELAY_IN_MILLISECONDS = 1200;
@@ -237,7 +238,8 @@ async function typeIndentedLines(tabSize: number): Promise<number[]> {
       // that lands afterwards disturbs an editor being typed into.
       await sleep(RESIZE_SETTLE_DELAY_IN_MILLISECONDS);
 
-      app.vault.setConfig('tabSize', size);
+      // Installing a second override restores the first, so the new one carries the earlier values too.
+      await useVaultConfig({ values: { ...getVaultConfigOverride()?.values, tabSize: size } });
 
       const file = app.vault.getFileByPath(subjectNotePath);
       if (!file) {
