@@ -2,46 +2,59 @@
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mnaoumov) [![GitHub release](https://img.shields.io/github/v/release/mnaoumov/obsidian-fix-tab-size)](https://github.com/mnaoumov/obsidian-fix-tab-size/releases) [![Obsidian downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json&query=%24%5B%27fix-tab-size%27%5D.downloads&label=Obsidian%20downloads)](https://community.obsidian.md/plugins/fix-tab-size) [![Minimum Obsidian version](https://img.shields.io/github/manifest-json/minAppVersion/mnaoumov/obsidian-fix-tab-size?label=Obsidian)](https://github.com/mnaoumov/obsidian-fix-tab-size/blob/main/manifest.json) [![Coverage: 100%](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/mnaoumov/obsidian-fix-tab-size)
 
-[Obsidian](https://obsidian.md/) has an **Indent visual width** setting, and then ignores it whenever you indent with **spaces**: turn `Indent using tabs` off, set the width to 2 or 8, and pressing `Tab` still inserts exactly **four** spaces. The setting is honoured for real tab characters and hardcoded for spaces.
+Makes one indent insert as many spaces as your Indent visual width, instead of Obsidian's hardcoded four.
 
-This plugin makes one indent insert the number of spaces you actually set, so the indentation you get is the indentation you chose. If you indent with tabs, Obsidian already draws them at your configured width and this plugin has nothing to do.
+<!-- markdownlint-disable MD033 -->
 
-Reported on the [forum](https://forum.obsidian.md/t/customizing-universal-tab-size/7998/2).
+<a href="https://github.com/mnaoumov/obsidian-fix-tab-size/blob/HEAD/images/films/indent.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/mnaoumov/obsidian-fix-tab-size/HEAD/images/films/indent.png"><img src="images/films/indent.gif" alt="With Indent visual width 8, each Tab nests a list item eight spaces deeper; after the width is set to 2, two spaces deeper" width="600"></picture></a>
+
+<!-- markdownlint-enable MD033 -->
+
+- `Tab` inserts as many spaces as **Indent visual width** says, not always four.
+- Any width works: 2, 3, 8, whatever you set.
+- Nothing to configure: the plugin reads Obsidian's own editor settings.
+- Your notes are never rewritten, and tabs are never converted to spaces.
+
+## Quick start
+
+1. Install the plugin from [the official Community Plugins repository](https://community.obsidian.md/plugins/fix-tab-size) and enable it.
+2. Turn off **Settings -> Editor -> Indent using tabs**, and set **Indent visual width** to the width you want.
+3. Press `Tab` on a blank line and count the spaces.
+
+The documentation is an interactive demo vault, with buttons that set both editor settings for you. You can open it by:
+
+1. [Browsing it online](https://mnaoumov.dev/obsidian-fix-tab-size/), with nothing installed.
+2. Running the `Fix Tab Size: Open demo vault` command, on desktop.
+3. Downloading `fix-tab-size-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-fix-tab-size/releases).
+
+## Feature tour
+
+### Space indent at your width
+
+[Obsidian](https://obsidian.md/) has an **Indent visual width** setting, and honours it only for real tab characters. With **Indent using tabs** off, pressing `Tab` still inserts exactly four spaces, whatever the width says. This plugin makes one indent insert the number of spaces you set, so the indentation you get is the indentation you chose.
 
 <!-- markdownlint-disable MD033 -->
 
 <a href="https://github.com/mnaoumov/obsidian-fix-tab-size/blob/HEAD/images/screenshots/screenshot-desktop-1.png"><img src="images/screenshots/screenshot-desktop-1.png" alt="Indent visual width 8, and Tab still inserts 4 spaces" width="600"></a>
 
-<details>
-<summary>More screenshots</summary>
-
-<div>
-<a href="https://github.com/mnaoumov/obsidian-fix-tab-size/blob/HEAD/images/screenshots/screenshot-desktop-2.png"><img src="images/screenshots/screenshot-desktop-2.png" alt="With the plugin: Tab inserts the 8 you asked for" width="600"></a>
-<a href="https://github.com/mnaoumov/obsidian-fix-tab-size/blob/HEAD/images/screenshots/screenshot-desktop-3.png"><img src="images/screenshots/screenshot-desktop-3.png" alt="Set 2, and Tab inserts 2" width="600"></a>
-<a href="https://github.com/mnaoumov/obsidian-fix-tab-size/blob/HEAD/images/screenshots/screenshot-mobile-1.png"><img src="images/screenshots/screenshot-mobile-1.png" alt="Indent visual width 8, and indenting still adds 4 spaces" width="270"></a>
-<a href="https://github.com/mnaoumov/obsidian-fix-tab-size/blob/HEAD/images/screenshots/screenshot-mobile-2.png"><img src="images/screenshots/screenshot-mobile-2.png" alt="With the plugin: indenting adds the 8 you asked for" width="270"></a>
-<a href="https://github.com/mnaoumov/obsidian-fix-tab-size/blob/HEAD/images/screenshots/screenshot-mobile-3.png"><img src="images/screenshots/screenshot-mobile-3.png" alt="Set 2, and indenting adds 2" width="270"></a>
-</div>
-
-</details>
-
 <!-- markdownlint-enable MD033 -->
 
-## Demo vault
+More: [Fix tab size](https://mnaoumov.dev/obsidian-fix-tab-size/guides/fix-tab-size/)
 
-**The documentation is a demo vault.** The feature has a note that explains what it does and why you would want it, with buttons that set both editor settings for you so you can press `Tab` and count the spaces.
+### Tabs are left alone
 
-**[Start reading here](<./demo-vault/00 Start.md>)** — it is plain markdown, so it works on `GitHub` with nothing installed.
+If you indent with tabs, Obsidian already draws them at your configured width, so the plugin has nothing to do and changes nothing.
 
-A copy of the vault ships with every release. You can access it via any of the following:
+More: [Where the plugin does nothing, on purpose](https://mnaoumov.dev/obsidian-fix-tab-size/guides/fix-tab-size/#where-the-plugin-does-nothing-on-purpose)
 
-1. Running the `Fix Tab Size: Open demo vault` command, on desktop. The command is not available on mobile, so use the next option there.
-2. Downloading `fix-tab-size-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-fix-tab-size/releases). It unzips into a single `fix-tab-size-demo-vault-<version>` folder.
-3. Browsing its source in [`demo-vault/`](./demo-vault/README.md) in this repository.
+## Documentation
 
-## What it does
-
-- **A space indent is as wide as you configured**, matching `Indent visual width` instead of Obsidian's hardcoded four. Applies while `Indent using tabs` is off; there is nothing to configure in the plugin itself. [01 Fix tab size](<./demo-vault/01 Fix tab size.md>)
+- [Documentation](https://mnaoumov.dev/obsidian-fix-tab-size/): the demo vault as a website.
+- [Fix tab size](https://mnaoumov.dev/obsidian-fix-tab-size/guides/fix-tab-size/): what the plugin changes, where it does nothing, and how it patches the editor.
+- [Debugging](https://mnaoumov.dev/obsidian-lib/guides/debugging/): debug messages for this plugin (id: `fix-tab-size`) are hidden by default.
+- [Changelog](https://github.com/mnaoumov/obsidian-fix-tab-size/blob/HEAD/CHANGELOG.md)
+- [Contributing](https://github.com/mnaoumov/obsidian-fix-tab-size/blob/HEAD/CONTRIBUTING.md)
+- [Beta versions](https://github.com/mnaoumov/obsidian-fix-tab-size/releases): install the latest beta with [BRAT](https://community.obsidian.md/plugins/obsidian42-brat), by clicking [Install via BRAT](https://intradeus.github.io/http-protocol-redirector?r=obsidian://brat?plugin=https://github.com/mnaoumov/obsidian-fix-tab-size).
 
 ## See also
 
@@ -54,32 +67,6 @@ A copy of the vault ships with every release. You can access it via any of the f
 | [`Simple Tab Indent`](https://community.obsidian.md/plugins/simple-tab-indent) | Zero-width space plus tab; own display width; avoids code-block parsing | Alternative indentation: keeps spaces; changes their count per indent |
 
 Last searched for similar plugins on 2026-11-21.
-
-## Installation
-
-The plugin is available in [the official Community Plugins repository](https://community.obsidian.md/plugins/fix-tab-size).
-
-### Beta versions
-
-To install the latest beta release of this plugin (regardless if it is available in [the official Community Plugins repository](https://community.obsidian.md) or not), follow these steps:
-
-1. Ensure you have the [BRAT plugin](https://community.obsidian.md/plugins/obsidian42-brat) installed and enabled.
-2. Click [Install via BRAT](https://intradeus.github.io/http-protocol-redirector?r=obsidian://brat?plugin=https://github.com/mnaoumov/obsidian-fix-tab-size).
-3. An Obsidian pop-up window should appear. In the window, click the `Add plugin` button once and wait a few seconds for the plugin to install.
-
-## Debugging
-
-By default, debug messages for this plugin (id: `fix-tab-size`) are hidden.
-
-If you need to enable them, refer to the [documentation](https://mnaoumov.dev/obsidian-lib/guides/debugging/).
-
-## Changelog
-
-All notable changes to this project will be documented in the [CHANGELOG](./CHANGELOG.md).
-
-## Contributing
-
-Contributions are welcome — see [CONTRIBUTING](./CONTRIBUTING.md) to get set up.
 
 ## Support
 
