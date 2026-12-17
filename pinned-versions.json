@@ -38,13 +38,6 @@
       "expect": "^0.16.0",
       "manualCheck": "The check reads the range micromark-extension-math declares. When it admits 0.18.2 or later the override and this entry can both go."
     },
-    "moment": {
-      "section": "overrides",
-      "why": "Clears GHSA-4p3w-j4w9-5jqw (moment path traversal via a crafted non-string locale name, >=2.29.2 <2.31.0), which also carried the advisories on obsidian 1.12.3, eslint-plugin-obsidianmd and @mnaoumov/obsidian-dev-toolkit. Reached through eslint-plugin-obsidianmd -> obsidian@1.12.3, which pins moment at the exact 2.29.4, and through obsidian-test-mocks, which declares moment 2.29.4 itself. The direct obsidian@1.14.4 already uses 2.31.0, so the override collapses the tree onto that one copy rather than adding a version; it is a minor move within 2.x. The npm copy is never shipped: at runtime the plugin gets `moment` from Obsidian itself, which the build leaves external. Mirrors the same override in obsidian-file-bundles.",
-      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/eslint-plugin-obsidianmd/node_modules/obsidian/package.json','utf8')).dependencies.moment)\"",
-      "expect": "2.29.4",
-      "manualCheck": "The check reads the exact moment pin of the obsidian copy eslint-plugin-obsidianmd brings (it declares obsidian 1.12.3 exactly). When eslint-plugin-obsidianmd moves to an obsidian whose moment is 2.31.0 or later, or that nested copy disappears and the check fails to read it, re-run `npm audit` without the override and drop both if it stays clean; obsidian-test-mocks' own moment range must admit 2.31.0 by then as well."
-    },
     "typescript": {
       "section": "overrides",
       "why": "TypeScript 7 (tsgo) breaks this toolchain: @typescript-eslint's parser crashes on the native API, so type-aware ESLint cannot run on 7. @typescript-eslint peer-requires the range below, so 6.x is the last usable major. Hold until @mnaoumov/typescript-dev-toolkit migrates.",
@@ -64,6 +57,20 @@
       "check": "node -e \"const fs=require('node:fs');for(const p of ['svgo','cheerio-select'])console.log(JSON.parse(fs.readFileSync('node_modules/'+p+'/package.json','utf8')).dependencies['css-what'])\"",
       "expect": "^7.0.0\n^6.1.0",
       "manualCheck": "Remove the override when svgo and cheerio-select both declare css-what ^8.1.0 or later. Re-run npm audit, docs:build and the integration suites."
+    },
+    "@mnaoumov/obsidian-lib": {
+      "section": "dependencies",
+      "why": "Held at ~13.2.0 rather than a caret, so update-npm-deps.ps1 does not float it to 14: @mnaoumov/obsidian-dev-toolkit (16.2.0, its latest on 2026-12-17) peer-requires obsidian-lib up to ^13.0.0, and npm refuses the tree with lib 14 in it. This plugin needs nothing from 14. 13.2.0 carries the changelog notice and PluginSettingsTabComponent's gitHubRepo option.",
+      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/@mnaoumov/obsidian-dev-toolkit/package.json','utf8')).peerDependencies['@mnaoumov/obsidian-lib'])\"",
+      "expect": "^6.0.0 || ^7.0.0 || ^8.0.0 || ^9.0.0 || ^10.0.0 || ^11.0.0 || ^12.0.0 || ^13.0.0",
+      "manualCheck": "When obsidian-dev-toolkit peer-accepts ^14.0.0, put the range back to a caret, let the sweep float it, and delete this entry."
+    },
+    "obsidian-integration-testing": {
+      "section": "devDependencies",
+      "why": "Held at ~18.4.0 rather than a caret, so update-npm-deps.ps1 does not float it to 19: obsidian-lib 13.2.0, held above, peer-requires obsidian-integration-testing ^18.1.0, and npm refuses 19 beside it. 18.4.0 is the floor for lib.useVaultConfig.",
+      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/@mnaoumov/obsidian-lib/package.json','utf8')).peerDependencies['obsidian-integration-testing'])\"",
+      "expect": "^18.1.0",
+      "manualCheck": "Lift together with the obsidian-lib hold: obsidian-lib 14 admits obsidian-integration-testing 19."
     }
   }
 }
