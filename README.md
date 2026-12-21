@@ -2,7 +2,7 @@
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mnaoumov) [![GitHub release](https://img.shields.io/github/v/release/mnaoumov/obsidian-fix-tab-size)](https://github.com/mnaoumov/obsidian-fix-tab-size/releases) [![Obsidian downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json&query=%24%5B%27fix-tab-size%27%5D.downloads&label=Obsidian%20downloads)](https://community.obsidian.md/plugins/fix-tab-size) [![Minimum Obsidian version](https://img.shields.io/github/manifest-json/minAppVersion/mnaoumov/obsidian-fix-tab-size?label=Obsidian)](https://github.com/mnaoumov/obsidian-fix-tab-size/blob/main/manifest.json) [![Coverage: 100%](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/mnaoumov/obsidian-fix-tab-size)
 
-Makes one indent insert as many spaces as your Indent visual width, instead of Obsidian's hardcoded four.
+Makes one indent insert as many spaces as your configured Indent visual width, instead of a hardcoded four.
 
 <!-- markdownlint-disable MD033 -->
 
