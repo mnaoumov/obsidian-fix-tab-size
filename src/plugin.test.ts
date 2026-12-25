@@ -94,5 +94,7 @@ describe('Plugin', () => {
     loadedPlugins.push(plugin);
 
     expect(addCommandSpy).toHaveBeenCalledWith(expect.objectContaining({ id: 'report-bug' }));
+    expect(addCommandSpy).toHaveBeenCalledWith(expect.objectContaining({ id: 'request-feature' }));
+    expect(addCommandSpy).toHaveBeenCalledWith(expect.objectContaining({ id: 'start-discussion' }));
   });
 });
