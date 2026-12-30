@@ -1,5 +1,30 @@
 # CHANGELOG
 
+## 1.4.0
+
+This release has 1 new feature, 2 fixes and 9 documentation changes. 19 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- **commands:** add `Request a feature` and `Start a discussion`
+
+### Fixed
+
+- **settings:** never save the defaults over settings that could not be read
+- **notices:** keep plugin notices until read, close update notice on any button
+
+### Documentation
+
+- add .env.example with every key of .env
+- **readme:** open with the manifest.json description
+- lead the README with the demo film and the documentation site
+- add the documentation site and the README's demo film
+- **readme:** add the missing comma to the Debugging section
+- write command names as one code span
+- say the Open demo vault command is desktop-only
+- **readme:** refresh the See also comparison
+- switch the README badge line to the plugin set
+
 ## 1.3.1
 
 This release has 1 fix and 3 documentation changes. 2 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
