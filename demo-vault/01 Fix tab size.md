@@ -8,7 +8,7 @@ Obsidian has an **Indent visual width** setting (**Settings -> Editor -> Indent 
 
 The plugin only acts while **Indent using tabs** is OFF, so both settings have to be right before anything is visible. The button sets both:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Indent with 8 spaces
 ---
@@ -21,7 +21,7 @@ Manual equivalent: turn OFF **Settings -> Editor -> Indent using tabs**, and set
 2. Count the spaces it inserted: **eight**, matching the setting. With the plugin disabled it would be four, whatever the width says.
 3. Try a different width and press `Tab` again, using the button below.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Indent with 2 spaces
 ---
@@ -32,7 +32,7 @@ require('/demoSetup.ts').useSpaceIndent(app, 2);
 
 Real tab characters never needed fixing - Obsidian already draws a `Tab` at **Indent visual width**:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Indent with tabs instead
 ---
@@ -43,7 +43,7 @@ Manual equivalent: turn ON **Indent using tabs**.
 
 Press `Tab` now and you get one tab character, drawn eight wide - the same with the plugin enabled or disabled. If you indent with tabs, this plugin has nothing to do for you.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Restore Obsidian's defaults (tabs, 4 wide)
 ---
